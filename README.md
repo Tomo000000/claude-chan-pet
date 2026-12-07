@@ -4,6 +4,8 @@
 
 English · [中文](#中文) · [日本語](#日本語)
 
+<img src="docs/demo.gif" alt="Claude-chan: working, waiting for approval, done, dozing" width="420">
+
 ![Claude-chan states](docs/states.png)
 
 ## Why

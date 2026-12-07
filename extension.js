@@ -23,6 +23,13 @@ function dshCenterX() {
   return new Promise((done) => execFile('osascript', ['-l', 'JavaScript', '-e', WIN_JXA_DSH], { timeout: 3000 }, (e, out) => done(e ? '' : String(out).trim())));
 }
 function cfg() { return vscode.workspace.getConfiguration('claudeChan'); }
+/** 台词语言：auto 时跟 VS Code 界面语言走（中文→zh，日文→ja，其他→en） */
+function langOf() {
+  const l = cfg().get('language', 'zh');
+  if (l !== 'auto') return l;
+  const v = (vscode.env.language || '').toLowerCase();
+  return v.startsWith('zh') ? 'zh' : v.startsWith('ja') ? 'ja' : 'en';
+}
 
 /** 最近在用的「VS Code 里的 Claude 对话」id：按修改时间找，跳过 ask_claude 派的后台会话（entrypoint=sdk-cli） */
 function latestVscodeSession(files) {
@@ -231,8 +238,13 @@ const NOTE = {
     quota: 'Claude 额度{kind}已经用了 {pct}%，{reset} 重置～剩下的活去 dsh 找哦鲸鲸接着做吧！', quota5h: '（5 小时）', quotaWeek: '（每周）', done: 'Claude 做完啦～回来看看吧！', waiting: 'Claude 在等你确认哦！', waitingIn: '「{p}」那边的 Claude 在等你确认哦！', test: '通知测试：看到这条说明系统通知能用～' },
   ja: { title: 'クロードちゃん', metFirst: '今日はわたしの誕生日で、初めて会った日です🎂', met: '今日はわたしの {n} 歳の誕生日で、出会って {n} 周年です🎂', me: 'ご主人様、{n} 歳のお誕生日おめでとうございます！🎂',
     partner: '今日は大切な人の誕生日です、「おめでとう」を伝えてくださいね！🎂', partnerTomorrow: '明日は大切な人の誕生日です、プレゼントの準備はできましたか？', partnerSoon: 'あと {n} 日で大切な人の誕生日です、プレゼントの準備はできましたか？',
-    quota: 'Claude の使用量{kind}が {pct}% になりました、{reset} にリセットです～残りは dsh のクジラちゃんに頼んでくださいね！', quota5h: '（5 時間）', quotaWeek: '（週）', done: 'Claude の作業が終わりました～見に来てください！', waiting: 'Claude が確認を待ってますよ！', waitingIn: '「{p}」の Claude が確認を待ってますよ！', test: '通知テスト：これが見えれば OK です～' }
+    quota: 'Claude の使用量{kind}が {pct}% になりました、{reset} にリセットです～残りは dsh のクジラちゃんに頼んでくださいね！', quota5h: '（5 時間）', quotaWeek: '（週）', done: 'Claude の作業が終わりました～見に来てください！', waiting: 'Claude が確認を待ってますよ！', waitingIn: '「{p}」の Claude が確認を待ってますよ！', test: '通知テスト：これが見えれば OK です～' },
+  en: { title: 'Claude-chan', metFirst: 'Today is my birthday, and the day we first met🎂', met: 'Today I turn {n}, and it\'s been {n} year(s) since we met🎂', me: 'Happy {n}th birthday!🎂',
+    partner: 'Today is your partner\'s birthday. Don\'t forget to wish them a happy birthday!🎂', partnerTomorrow: 'Tomorrow is your partner\'s birthday. Got a present ready?', partnerSoon: '{n} days until your partner\'s birthday. Got a present ready?',
+    quota: 'You\'ve used {pct}% of your Claude limit{kind}, resets at {reset}~ Hand the rest to Whale-chan in dsh!', quota5h: ' (5-hour)', quotaWeek: ' (weekly)', done: 'Claude is done~ Come take a look!', waiting: 'Claude is waiting for your approval!', waitingIn: 'Claude in "{p}" is waiting for your approval!', test: 'Notification test: if you can see this, notifications work~' }
 };
+/** 按设置的语言挑一句：tr(中文, 日文, 英文) */
+const tr = (zh, ja, en) => { const l = langOf(); return l === 'ja' ? ja : l === 'en' ? en : zh; };
 function touchFocus() { try { fs.mkdirSync(SHARED, { recursive: true }); fs.writeFileSync(path.join(SHARED, 'focus'), String(Date.now())); } catch { } }
 function anyWindowFocused() { try { return Date.now() - +fs.readFileSync(path.join(SHARED, 'focus'), 'utf8') < 4000; } catch { return false; } }
 function osNotify(title, body) {
@@ -245,7 +257,7 @@ function notifyState(state, proj) {
   const f = path.join(SHARED, 'notified');
   try { const [s, t] = fs.readFileSync(f, 'utf8').split('|'); if (s === state && Date.now() - +t < 30000) return; } catch { }
   try { fs.mkdirSync(SHARED, { recursive: true }); fs.writeFileSync(f, `${state}|${Date.now()}`); } catch { }
-  const n = NOTE[cfg().get('language', 'zh')] || NOTE.zh;
+  const n = NOTE[langOf()] || NOTE.zh;
   osNotify(n.title, state === 'waiting' && proj ? n.waitingIn.replace('{p}', proj) : n[state]);
 }
 
@@ -314,7 +326,7 @@ class TouchBar {
     if (!this.has(outfit, frame)) frame = this.has(outfit, 'idle') ? 'idle' : frame;
     if (!this.has(outfit, frame)) outfit = 'maid';
     const key = outfit + '/' + frame;
-    const lang = cfg().get('language', 'zh') === 'ja' ? 'ja-' : '';
+    const lang = tr('', 'ja-', 'en-');
     const txt = lang + (state === 'waiting' ? 'waiting' : state === 'working' ? 'working' : state === 'done' ? 'done' : state === 'error' ? 'error' : 'idle');
     if (key === this.cur && txt === this.curTxt && this.on) return;
     const next = this.slot === 'a' ? 'b' : 'a';      // 写进另一个槽，再把显示切过去
@@ -355,7 +367,7 @@ function datesField() {
 }
 function annivNotify(dir) {
   if (!cfg().get('systemNotify', true)) return;
-  const n = NOTE[cfg().get('language', 'zh')] || NOTE.zh;
+  const n = NOTE[langOf()] || NOTE.zh;
   const now = new Date(), t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   const prefix = `${t0.getFullYear()}-${t0.getMonth() + 1}-${t0.getDate()}_`;
   try { fs.mkdirSync(dir, { recursive: true }); for (const f of fs.readdirSync(dir)) if (!f.startsWith(prefix)) fs.unlinkSync(path.join(dir, f)); } catch { }
@@ -393,7 +405,7 @@ function quotaCheck(dir) {
     let first = true;
     try { fs.writeFileSync(path.join(dir, `${hit.kind}_${hit.reset}`), '', { flag: 'wx' }); } catch { first = false; }   // 别的窗口已经弹过
     if (first) {
-      const n = NOTE[cfg().get('language', 'zh')] || NOTE.zh, d = new Date(hit.reset);
+      const n = NOTE[langOf()] || NOTE.zh, d = new Date(hit.reset);
       const reset = hit.kind === '5h' ? `${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}` : `${d.getMonth() + 1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`;
       osNotify(n.title, n.quota.replace('{kind}', hit.kind === '5h' ? n.quota5h : n.quotaWeek).replace('{pct}', hit.pct).replace('{reset}', reset));
     }
@@ -579,7 +591,7 @@ function activate(ctx) {
   const refresh = () => {
     item.text = shown() ? '$(heart-filled)' : '$(heart)';
     item.tooltip = shown() ? 'Claude娘：点击隐藏 / クリックで隠す' : 'Claude娘：点击显示 / クリックで表示';
-    const label = ['claudechan', `state=${state}`, `lang=${cfg().get('language', 'zh')}`, `size=${cfg().get('size', 145)}`,
+    const label = ['claudechan', `state=${state}`, `lang=${langOf()}`, `size=${cfg().get('size', 145)}`,
       `sleep=${cfg().get('sleepAfterMinutes', 10)}`, `show=${shown() ? 1 : 0}`, `poke=${poke}`, `aff=${aff}`, `affreset=${affReset}`, `feed=${feed}`, `wear=${wear}`, `diary=${diary}`, `anniv=${anniv}`, `dates=${datesField()}`, `weekly=${weekly}`, `err=${err}`, `care=${cfg().get('careReminders', true) ? 1 : 0}`, `adult=${isAdult() ? 1 : 0}`, `wx=${wx}`, `commit=${commit}`, `meet=${watcher ? watcher.meet : '0'}`, `meetdemo=${meetDemo}`, `quota=${quota}`, `relay=${relay}`, `dshjob=${dshjob}`, `wait=${wait.where}:${wait.name.replace(/[|=:]/g, ' ')}`, `ctx=${ctxEv}`, `mail=${mailEv}`, `wechat=${wechatEv}`, `pillow=${pillowEv}`].join('|');
     item.accessibilityInformation = { label, role: 'button' };
   };
@@ -592,10 +604,9 @@ function activate(ctx) {
   jumpItem.command = 'claudeChan.gotoWaiting';
   ctx.subscriptions.push(jumpItem);
   const updateJump = () => {
-    const ja = cfg().get('language', 'zh') === 'ja';
     if (state !== 'waiting' || wait.where === 'none') { jumpItem.hide(); return; }
     jumpItem.text = `$(bell-dot) ${wait.name}`;
-    jumpItem.tooltip = wait.where === 'here' ? (ja ? 'クリックで Claude パネルへ' : '点击打开 Claude 面板') : (ja ? `クリックで「${wait.name}」のウィンドウへ` : `点击切到「${wait.name}」窗口`);
+    jumpItem.tooltip = wait.where === 'here' ? tr('点击打开 Claude 面板', 'クリックで Claude パネルへ', 'Click to open the Claude panel') : tr(`点击切到「${wait.name}」窗口`, `クリックで「${wait.name}」のウィンドウへ`, `Click to switch to "${wait.name}"`);
     jumpItem.accessibilityInformation = { label: 'claudechan-jump', role: 'button' };
     jumpItem.show();
   };
@@ -745,8 +756,7 @@ function activate(ctx) {
     const fresh = rows.filter((r) => !mailSeen.has(r.id));
     fresh.forEach((r) => mailSeen.add(r.id));
     if (!rows.length) { hideMail(); return true; }
-    const ja = cfg().get('language', 'zh') === 'ja';
-    showMail(rows.length, rows.slice(-5).map((r) => `${r.from}：${r.subj}`).join('\n') + (ja ? '\n（クリックで Outlook を開く）' : '\n（点击打开 Outlook）'));
+    showMail(rows.length, rows.slice(-5).map((r) => `${r.from}：${r.subj}`).join('\n') + tr('\n（点击打开 Outlook）', '\n（クリックで Outlook を開く）', '\n(click to open Outlook)'));
     if (!fresh.length) return true;
     const front = await new Promise((done) => execFile('/bin/sh', ['-c', FRONT_SH], { timeout: 3000 }, (e, out) => done(e ? '' : String(out))));
     if (MAIL_APPS.some((b) => front.includes(`"${b}"`))) return true;   // 正在看邮件，不打扰
@@ -754,9 +764,9 @@ function activate(ctx) {
     if (!otherPetFront(front)) { mailEv = `${++seq}-${fresh.length}:${enc(last.from)}:${enc(last.subj)}`; refresh(); }
     const mine = fresh.filter((r) => claimMail(r.id));
     if (mine.length && cfg().get('systemNotify', true)) {
-      const t = (NOTE[ja ? 'ja' : 'zh'] || NOTE.zh).title;
-      const head = mine.length > 1 ? (ja ? `新着メール ${mine.length} 通・` : `${mine.length} 封新邮件 · `) : '';
-      osNotify(`${t} ✉️ ${head}${mine[mine.length - 1].from}`, mine[mine.length - 1].subj || (ja ? '（件名なし）' : '（无标题）'));
+      const t = (NOTE[langOf()] || NOTE.zh).title;
+      const head = mine.length > 1 ? tr(`${mine.length} 封新邮件 · `, `新着メール ${mine.length} 通・`, `${mine.length} new emails · `) : '';
+      osNotify(`${t} ✉️ ${head}${mine[mine.length - 1].from}`, mine[mine.length - 1].subj || tr('（无标题）', '（件名なし）', '(no subject)'));
     }
     return true;
   };
@@ -772,9 +782,8 @@ function activate(ctx) {
       if (!d) return;
       if (mailFloor < 0) mailFloor = before;
       mailNew += d;
-      const ja = cfg().get('language', 'zh') === 'ja';
       mailItem.text = `$(mail) ${mailNew}`;
-      mailItem.tooltip = ja ? `新着メール ${mailNew} 通（クリックで Outlook を開く）` : `${mailNew} 封新邮件（点击打开 Outlook）`;
+      mailItem.tooltip = tr(`${mailNew} 封新邮件（点击打开 Outlook）`, `新着メール ${mailNew} 通（クリックで Outlook を開く）`, `${mailNew} new emails (click to open Outlook)`);
       mailItem.accessibilityInformation = { label: 'claudechan-mail', role: 'button' };
       mailItem.show();
       if (!badge.pet) { mailEv = `${++seq}-${d}:${badge.count}`; refresh(); }
@@ -787,10 +796,10 @@ function activate(ctx) {
       execFile('open', ['-b', MAIL_BUNDLE], (e) => { if (e) vscode.window.showWarningMessage('打不开 Outlook：' + e.message); });
     }),
     vscode.commands.registerCommand('claudeChan.mailDemo', () => {
-      const ja = cfg().get('language', 'zh') === 'ja', from = ja ? '山田 花子' : '张三', subj = ja ? '来週の打ち合わせについて' : '关于下周会议的安排';
+      const from = tr('张三', '山田 花子', 'Alex Kim'), subj = tr('关于下周会议的安排', '来週の打ち合わせについて', 'Next week\'s meeting');
       showMail(2, `${from}：${subj}`);
       mailEv = `${++seq}-2:${enc(from)}:${enc(subj)}`; refresh();
-      osNotify(`${(NOTE[ja ? 'ja' : 'zh'] || NOTE.zh).title} ✉️ ${ja ? '新着メール 2 通・' : '2 封新邮件 · '}${from}`, subj);
+      osNotify(`${(NOTE[langOf()] || NOTE.zh).title} ✉️ ${tr('2 封新邮件 · ', '新着メール 2 通・', '2 new emails · ')}${from}`, subj);
     }));
 
   // 账单（用户 2026-11-23 要求）：读 ~/tools/dsh-ledger 的账本（银行短信自动记账，见那个项目），
@@ -869,9 +878,9 @@ function activate(ctx) {
   let wcAfter = null, wcBusy = false, wcNew = 0, wcLast = [], wcFeed = [];
   const hideWc = () => { wcNew = 0; wcLast = []; wcItem.hide(); };
   const showWc = () => {
-    const ja = cfg().get('language', 'zh') === 'ja', pv = cfg().get('wechatPreview', true);
+    const pv = cfg().get('wechatPreview', true);
     wcItem.text = `$(comment-discussion) ${wcNew}`;
-    wcItem.tooltip = wcLast.map((r) => pv ? `${r.title}：${r.body}` : r.title).join('\n') + (ja ? '\n（クリックで WeChat を開く）' : '\n（点击打开微信）');
+    wcItem.tooltip = wcLast.map((r) => pv ? `${r.title}：${r.body}` : r.title).join('\n') + tr('\n（点击打开微信）', '\n（クリックで WeChat を開く）', '\n(click to open WeChat)');
     wcItem.accessibilityInformation = { label: 'claudechan-wechat', role: 'button' }; wcItem.show();
   };
   const checkWechat = async () => {
@@ -907,7 +916,7 @@ function activate(ctx) {
       execFile('open', ['-b', WX_BUNDLE], (e) => { if (e) vscode.window.showWarningMessage('打不开微信：' + e.message); });
     }),
     vscode.commands.registerCommand('claudeChan.wechatDemo', () => {
-      const ja = cfg().get('language', 'zh') === 'ja', from = ja ? '田中' : '小明', text = ja ? '今夜ごはん行かない？' : '晚上一起吃饭吗？';
+      const from = tr('小明', '田中', 'Sam'), text = tr('晚上一起吃饭吗？', '今夜ごはん行かない？', 'Dinner tonight?');
       wcNew = 1; wcLast = [{ title: from, body: text }]; showWc();
       wechatEv = `${++seq}-1:${enc(from)}:${enc(text)}:0`; refresh();
     }));
@@ -942,24 +951,23 @@ function activate(ctx) {
     }),
     vscode.commands.registerCommand('claudeChan.meetDemo', () => { meetDemo++; refresh(); }),
     vscode.commands.registerCommand('claudeChan.wear', async () => {
-      const ja = cfg().get('language', 'zh') === 'ja';
-      const items = [['auto', ja ? '自動（時間と行事で）' : '自动（按时间和节日）'], ['maid', ja ? 'メイド服' : '女仆装'], ['pajama', ja ? 'パジャマ（Lv.2）' : '睡衣（Lv.2 解锁）'],
-        ['halloween', ja ? 'ハロウィン服（Lv.3）' : '万圣节装（Lv.3 解锁，10/25–31 自动）'], ['thanksgiving', ja ? '感謝祭の服（Lv.3）' : '感恩节装（Lv.3 解锁，感恩节前后 3 天自动）'],
-        ['xmas', ja ? 'クリスマス服（Lv.3）' : '圣诞装（Lv.3 解锁，12/20–26 自动）'], ['newyear', ja ? 'お正月服（Lv.3）' : '春节装（Lv.3 解锁，元旦与春节自动）'],
-        ['birthday', ja ? '誕生日ドレス（Lv.4）' : '生日礼服（Lv.4 解锁，她和你的生日自动）']]
+      const items = [['auto', tr('自动（按时间和节日）', '自動（時間と行事で）', 'Auto (by time and holiday)')], ['maid', tr('女仆装', 'メイド服', 'Maid outfit')], ['pajama', tr('睡衣（Lv.2 解锁）', 'パジャマ（Lv.2）', 'Pajamas (Lv.2)')],
+        ['halloween', tr('万圣节装（Lv.3 解锁，10/25–31 自动）', 'ハロウィン服（Lv.3）', 'Halloween (Lv.3, auto Oct 25–31)')], ['thanksgiving', tr('感恩节装（Lv.3 解锁，感恩节前后 3 天自动）', '感謝祭の服（Lv.3）', 'Thanksgiving (Lv.3, auto around Thanksgiving)')],
+        ['xmas', tr('圣诞装（Lv.3 解锁，12/20–26 自动）', 'クリスマス服（Lv.3）', 'Christmas (Lv.3, auto Dec 20–26)')], ['newyear', tr('春节装（Lv.3 解锁，元旦与春节自动）', 'お正月服（Lv.3）', 'Lunar New Year (Lv.3, auto at New Year)')],
+        ['birthday', tr('生日礼服（Lv.4 解锁，她和你的生日自动）', '誕生日ドレス（Lv.4）', 'Birthday dress (Lv.4, auto on birthdays)')]]
         .map(([id, label]) => ({ id, label }));
-      const p = await vscode.window.showQuickPick(items, { placeHolder: ja ? '着替え' : '给 Claude娘换衣服' });
+      const p = await vscode.window.showQuickPick(items, { placeHolder: tr('给 Claude娘换衣服', '着替え', 'Change Claude-chan\'s outfit') });
       if (p) { wear = `${++seq}-${p.id}`; refresh(); }
     }),
     vscode.commands.registerCommand('claudeChan.testNotify', () => {
-      const n = NOTE[cfg().get('language', 'zh')] || NOTE.zh; osNotify(n.title, n.test);
+      const n = NOTE[langOf()] || NOTE.zh; osNotify(n.title, n.test);
     }),
     vscode.commands.registerCommand('claudeChan.resetAffection', async () => {
       const ok = await vscode.window.showWarningMessage('确定把 Claude娘的亲密度清零吗？/ 親密度をリセットしますか？', { modal: true }, '清零 / リセット');
       if (ok) { affReset++; refresh(); }
     }),
     vscode.commands.registerCommand('claudeChan.toggleLanguage', () =>
-      cfg().update('language', cfg().get('language', 'zh') === 'zh' ? 'ja' : 'zh', vscode.ConfigurationTarget.Global)),
+      cfg().update('language', { zh: 'ja', ja: 'en' }[langOf()] || 'zh', vscode.ConfigurationTarget.Global)),
     vscode.commands.registerCommand('claudeChan.remove', async () => {
       try { patcher.remove(vscode.env.appRoot); } catch (e) { vscode.window.showErrorMessage(`Claude娘：移除失败（${e.message}）`); return; }
       const pick = await vscode.window.showInformationMessage('已从 VS Code 界面移除 Claude娘，重载窗口后生效。', '重载窗口');

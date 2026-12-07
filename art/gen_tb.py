@@ -74,7 +74,9 @@ td = os.path.join(OUT, 'txt'); os.makedirs(td, exist_ok=True)
 for key, s in {'idle': '待命中', 'working': '干活中…', 'waiting': '等你确认 →',
                'done': '做完啦！', 'error': '出错了…',
                'ja-idle': '待機中', 'ja-working': 'お仕事中…', 'ja-waiting': '確認待ち →',
-               'ja-done': '完了です！', 'ja-error': 'エラー…'}.items():
+               'ja-done': '完了です！', 'ja-error': 'エラー…',
+               'en-idle': 'Standing by', 'en-working': 'Working…', 'en-waiting': 'Needs you →',
+               'en-done': 'Done!', 'en-error': 'Error…'}.items():
     print('txt', key, text_png(s, os.path.join(td, key + '.png')))
 
 ud = os.path.join(OUT, 'ui'); os.makedirs(ud, exist_ok=True)

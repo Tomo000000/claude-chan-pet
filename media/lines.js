@@ -191,6 +191,196 @@ window.CLAUDE_CHAN_LINES = {
       late: ['已经很晚了，早点睡吧……', '熬夜对身体不好哦，剩下的明天再做吧？', '主人，该睡觉啦～']
     }
   },
+  en: {
+    name: 'Claude-chan',
+    greet: ['Welcome back!', 'Let\'s do our best today!', 'Claude-chan, reporting for duty~'],
+    poke: ['Hm? Need something?', 'Would you like some tea?', 'H-hey, don\'t poke me~', 'Let\'s keep going today!', 'I\'ll be right here with you~', 'Working hard? Remember to drink some water.'],
+    working: ['Claude is working on it…', 'On it, just a moment~', 'Mm-hm, writing away…', 'Leave it to us!'],
+    thinking: ['Let me think……', 'Hmm…… let\'s see……', 'Sorting out my thoughts~'],
+    waiting: ['Can you take a look?', 'Claude is waiting for you!', 'You need to approve something over here~'],
+    done: ['All done~ Here\'s your tea!', 'Finished! Come take a look!', 'Good work! Please have a look~'],
+    sleepy: ['Zzz……', 'Mmh…… (dozing off)', 'So sleepy……'],
+    wake: ['Ah! I-I wasn\'t slacking off!', 'Welcome back~ I\'m awake, really!'],
+    night: {
+      ask: 'Still working at this hour…… Are you at home or at the office?',
+      home: '🏠 Home', office: '🏢 Office',
+      atHome: ['Then I\'ll keep you company~ I\'ll put the laptop on the nightstand for now', 'Home is nice~ I\'ll sit by the bed with you. Don\'t stay up too late!'],
+      atOffice: ['The office…… I\'ll bring an umbrella so you don\'t get wet on the way home', 'You\'re working so hard…… try to head home soon'],
+      moon: ['Tonight\'s moon is a {p}~', 'Look up, it\'s a {p}'],
+      preview: ['I\'ll go lie down then~ (preview)', '(snuggles under the blanket) Can you see me okay?'],
+      previewOff: ['Okay, I\'m up~', '(throws off the blanket) Preview over!'],
+      phases: ['new moon', 'waxing crescent', 'first quarter', 'waxing gibbous', 'full moon', 'waning gibbous', 'last quarter', 'waning crescent'],
+    },
+    langSwitched: 'Switched to English~',
+    aff: {
+      levels: ['Stranger', 'Acquainted', 'Friendly', 'Trusted', 'Beloved', 'The One'],
+      greet: [
+        ['Hello, I\'m Claude-chan. Nice to meet you.'],
+        ['Welcome back!', 'Let\'s do our best today!'],
+        ['I\'ve been waiting for you~', 'You\'re back! Let\'s work hard today too'],
+        ['I feel calmer when you\'re here~', 'I\'ll stay with you all day!'],
+        ['My favourite person is back♡', 'I was waiting for you the whole time~'],
+        ['You\'re back♡ I only have eyes for you today', 'I missed you~', 'Every day with you is a good day♡']
+      ],
+      poke: [
+        ['Hm? C-can I help you?', 'Hello…… is there something you need?'],
+        ['Thanks for your hard work today~', 'Would you like some tea?'],
+        ['Hehe, came to see me again?', 'Coding together is so much fun~'],
+        ['I feel safe when you\'re around.', 'I love watching you write code~'],
+        ['I like you the most!', 'I\'ll always, always be by your side♡'],
+        ['To me, you\'re one of a kind♡', 'Meeting you was the luckiest thing that ever happened to me~', 'Hehe…… head pats make me feel all warm', 'Please let me stay with you every day from now on♡']
+      ],
+      checkin: 'You came to see me again today~ ({n} days in a row)',
+      tooMuch: ['Too many pokes! I\'m getting mad!', 'Ugh…… my head is spinning……'],
+      levelUp: 'We\'re closer now!\nAffection Lv.{lv} "{name}"',
+      status: 'Affection {hearts}\nLv.{lv} "{name}" {pts} / {next}',
+      statusMax: 'Affection {hearts}\nLv.{lv} "{name}" {pts} pts, all full♡',
+      reset: '……Huh? Then let\'s get to know each other again.',
+      label: 'Affection',
+      perks: { 4: 'From now on I\'ll have a little gift for you every day!', 5: 'From now on I\'ll write you a little secret note every day♡' },
+      gift: ['🎁 I saved you a freshly baked cookie~', '🎁 Here\'s today\'s lucky charm, for you!', '🎁 I made you a hot cocoa on the sly~', '🎁 Have a star✨ Today will go well!'],
+      note: ['💌 Secret note: you worked hard today too. I saw it all.', '💌 Secret note: however many bugs you write, I\'m on your side.', '💌 Secret note: if you\'re tired, lean on me for a bit. I\'m here.', '💌 Secret note: I\'m glad I get to see you every day.']
+    },
+    menu: { wechat: '💬 WeChat alert (preview)', tea: '☕ Give tea', cookie: '🍪 Give a cookie', wear: 'Change outfit', diary: '📖 Diary', diaryBack: '📚 Older entries', diaryNone: '(No older entries yet)', weekly: '📊 Weekly report', anniv: '🎂 Anniversaries', affection: '♥ Affection', meet: '🫖 Round table (preview)', bed: '🛏 Night at home (preview)', mail: '✉️ Mail alert (preview)' },
+    outfits: {
+      names: { maid: 'maid outfit', pajama: 'pajamas', halloween: 'Halloween outfit', thanksgiving: 'Thanksgiving outfit', xmas: 'Christmas outfit', newyear: 'Lunar New Year outfit', birthday: 'birthday dress' },
+      adultOff: ['Phew…… back to normal! Was I reliable just now?', 'Serious mode over~ This is more relaxing!'],
+      adultBusy: 'I\'m in serious mode right now. Let\'s change clothes once the reasoning effort is turned back down.',
+      adultPoke: ['Don\'t worry, leave it to me.', 'Hard problems are the fun ones, aren\'t they?', 'Focus on your thinking. I\'m right here.', 'Heh, you can pat my head now if you like.', 'Thinking at full power…… but I can still spare a word for you.'],
+      auto: 'Auto (by time and holiday)',
+      autoOn: 'Okay, I\'ll change outfits by myself depending on the time and holidays~',
+      locked: 'The {name} needs Affection Lv.{lv} "{lvName}"~',
+      unlocked: 'New outfit unlocked: {names}! Right-click me to change~',
+      changed: {
+        maid: ['Back in my maid outfit, at your service~', 'This one feels the most like me!'],
+        pajama: ['Pajamas on~ You should rest early too', 'Hehe, pajamas are so comfy~'],
+        adult: ['Reasoning effort maxed — serious mode, engaged.', 'Heh, let the grown-up me handle this one.', 'When I think at full power, I get a little more reliable.'],
+        halloween: ['Trick or treat!🎃 Hand over the cookies~', 'Little witch Claude-chan is here! Tonight I\'ll cast a no-bugs spell~'],
+        thanksgiving: ['Happy Thanksgiving!🍂 Thank you for always being with me~', 'I wanted to say thank you today. Some pumpkin pie?'],
+        xmas: ['Merry Christmas!🎄 Let\'s have a happy day~', 'Jingle bells~ Little reindeer Claude-chan is here!🦌'],
+        newyear: ['Happy Lunar New Year!🧧 Wishing you good fortune~', 'It\'s New Year! Please take care of me this year too~'],
+        birthday: ['Birthday dress on!🎂 Do I look nice?', 'Today is special, so I dressed up~👑'],
+        bdpajama: ['Pajama time~ but the crown stays on today!👑', 'The birthday isn\'t over yet, so I\'m sleeping with my bow on~🎀']
+      }
+    },
+    feed: {
+      tea: { yum: ['Ahh…… the tea smells lovely~ Thank you!', 'It\'s Darjeeling, how lovely~', 'Warm and tasty!'], full: ['I\'ve had so much tea today, I won\'t be able to sleep~', 'I\'m full of tea……'] },
+      cookie: { yum: ['Crunch crunch…… so good!', 'Chocolate chip! My favourite~', 'Thanks for the snack♪'], full: ['Any more and I\'ll get chubby…… save it for tomorrow!', 'I-I can\'t eat any more……'] }
+    },
+    pillow: {
+      hit: ['Waah!', 'Pfft—! You got me!', 'Hey! Sneak attacks are against the rules!', 'Ugh…… my hair\'s a mess!'],
+      sneak: ['I was still holding it! Sneak attack!', 'Whoa! While I wasn\'t looking!', 'You\'re not getting this pillow!'],
+      back: ['Take this! Right back at you!', 'Hey! Have a pillow~', 'Counterattack—!', 'My turn!'],
+      hug: ['Hehe, the pillow is mine~', 'This pillow is so soft…… I\'m keeping it', '(hugs tight) Winner gets the pillow!', 'I\'m tired from fighting…… just a quick hug~'],
+      surrender: ['I give up, I give up! You\'re too good~', 'N-no more…… you win the pillow fight!', 'Ugh…… I lose. Let me hide behind my pillow for a bit'],
+    },
+    diary: {
+      head: '📖 Diary for {when}', todayHead: '📖 Today so far', yesterday: 'yesterday', onDay: '{m}/{d}',
+      active: 'Worked with you for {t}', work: 'Claude was busy for {t}', done: 'finished {n} tasks', pokes: 'got {n} head pats',
+      tea: 'drank {n} cups of tea', cookie: 'ate {n} cookies', sep: ', ', end: '~', empty: '📖 Nothing written yet today~',
+      errs: 'hit {n} small hiccups', pillows: '{n} pillow fight rounds', commits: 'made {n} commits', big: 'finished {n} big jobs', meets: 'held {n} round tables',
+      weekHead: '📊 Last 7 days (together {n} days)', lastWeekHead: '📊 Last week (together {n} days)', best: 'Busiest day was {when}: {t}',
+      hm: '{h}h {m}m', m: '{m} min'
+    },
+    waitNag: ['Hey~ Claude is still waiting for you!', '(raises hand) Over here! You need to approve something~', 'Hello? Are you there? Claude stopped and is waiting for you'],
+    waitOther: ['Claude in "{p}" is waiting for your approval! Click me and I\'ll take you there~', '"{p}" needs you to click something!', '(tugs sleeve) "{p}" stopped and is waiting for you. Click me to go there~'],
+    waitHere: ['Click me and I\'ll open the Claude panel~'],
+    jumpGo: ['Let\'s go to "{p}"!', 'Taking you there~'],
+    mail: ['You have {n} new emails~ Click me to open Outlook!', '(holds up an envelope) New mail! {n} in total~', 'Ding-dong~ {n} new emails. Want to look?'],
+    mailFrom: ['Mail from {from}~ "{subj}". Click me to open Outlook!', '(holds up an envelope) From {from}: "{subj}"~', 'Ding-dong~ {from} sent "{subj}". Want to look?'],
+    mailFromN: ['You have {n} new emails~ The latest is "{subj}" from {from}!', '(carrying a stack of envelopes) {n} new emails! On top: {from}, "{subj}"~'],
+    mailNoSubj: '(no subject)', mailDemoFrom: 'Alex Kim', mailDemoSubj: 'Next week\'s meeting',
+    olTip: 'Open Outlook', pillowTip: 'Pillow fight', wcTip: 'Open WeChat', wrapTip: 'Wrap up: puts /wrap in your last chat, just press Enter',
+    fable: {
+      label: 'Fable', today: 'today', month: 'this month',
+      done: ['Fable just finished~ This run cost {cost} ({n} replies, about {min} min). {today} today, {month} this month', 'Ding~ Fable cost {cost} this time, {month} this month. Is the wallet holding up?', '(counts on an abacus) Fable cost {cost} this time, {today} today~'],
+      big: ['Whoa…… Fable spent {cost} on that one! That\'s {month} this month. Are you sure it was worth it?', '(covers wallet) {cost} this time! {today} today. Give me the easy jobs next time~'],
+    },
+    ledger: {
+      month: 'This month', in: 'In', out: 'Out', net: 'Net', btn: 'View ledger', title: 'Ledger for month {m}',
+      prev: 'Last month  in {in} · out {out}', cats: 'Where it went', recent: 'Recent ({n} this month)', empty: 'Nothing this month yet~',
+      none: 'The ledger is empty. I\'ll check once the bank texts arrive~', pend: '{n} waiting for dsh to sort', stale: 'The ledger hasn\'t updated in 3 hours. Is the Mac asleep?',
+      err: 'The ledger can\'t read messages: give the helper app Full Disk Access', hint: 'To fix an entry, just tell dsh',
+      kExpense: 'Expense', kIncome: 'Income', kRefund: 'Refund',
+      open: ['Here\'s the ledger~', 'This month you…… um, I didn\'t say anything~', '(flips through the ledger) Let me see~'],
+    },
+    wechat: ['{from} sent you a WeChat: "{text}"~ Click me to open WeChat!', '(peeks) {from} says: "{text}"', 'Ding~ WeChat from {from}: "{text}". Want to reply?'],
+    wechatGroup: ['In "{from}": "{text}"~', '(whispers) Something\'s happening in "{from}": "{text}"'],
+    wechatN: ['{n} new WeChat messages~ Latest from "{from}": "{text}"', '{n} new WeChats! The last one is from "{from}": "{text}"~'],
+    wechatNoText: ['{from} sent you a WeChat~ Click me to open it!', 'Ding~ New WeChat from {from}!'],
+    wechatOpen: ['Opening WeChat~', 'Go reply~'],
+    wechatDemoFrom: 'Sam', wechatDemoText: 'Dinner tonight?',
+    pillowNone: ['Huh? I\'m not in my pajamas, where would I get a pillow~', 'Pillow fights are for nighttime, once I\'m in pajamas!'],
+    mailOpen: ['Opening Outlook~', 'Here\'s your mail~'],
+    wrapGo: ['Good work~ /wrap is filled in. Press Enter and I\'ll save your progress~', 'Thanks for today! Press Enter to wrap up~'],
+    ctxWarn: ['The "{p}" chat is at {k}K, it\'s getting hard to remember everything…… /wrap first?', '"{p}" has been going a long time ({k}K). Save with /wrap first~'],
+    ctxUrgent: ['"{p}" is at {k}K! If you don\'t /wrap now it\'ll get auto-compacted and details will be lost!', 'Ugh…… {k}K, my head can\'t hold any more. /wrap, please!'],
+    waitLong: ['It\'s been a while…… please come back and look!', 'Claude has been waiting this whole time. If you don\'t come soon I\'ll come tug your sleeve!'],
+    bigDone: ['Done! That took a whole {t}. Big job!🎉', 'Phew—the {t} task is finally finished! Great work!', 'Confetti! {t} of work, all done~🎊'],
+    commit: ['Committed!👏 One more step forward~', 'Clap clap👏 Nice commit!', 'Commit done~ Remember to write a good message!', 'Hehe, the code is safely saved✨'],
+    commitMany: 'That\'s commit number {n} today, so productive!👏',
+    peek: {
+      land: ['(clings to the window edge) Hehe, I\'ll watch you from here~', 'I\'ll hide right here. Call me if you need me!', '(peeks) This angle is just right~'],
+      out: ['You found me!', 'Hehe~', '(pops out) Did you call me?']
+    },
+    weather: {
+      rain: ['It\'s raining outside. Take an umbrella☔', 'Rainy days are good for staying in and coding~', 'Listen to the rain…… want a hot tea?'],
+      snow: ['It\'s snowing!❄ Dress warmly if you go out~', 'Everything outside is white, I want to build a snowman!'],
+      hot: ['It\'s so hot today ({t}°C)…… drink lots of water!', '{t}°C! Is the AC on?'],
+      cold: ['It\'s so cold today ({t}°C)…… wear more layers!', '{t}°C, my hands are frozen…… hot tea?'],
+      clear: ['Lovely weather today☀ Go get some sun if you can~'],
+      thunder: ['Thunder!⚡ (hides under the umbrella) D-don\'t be scared, I\'m n-not scared either!']
+    },
+    weekend: {
+      greet: ['Happy weekend~ Coding today too?', 'It\'s the weekend! You\'re so hardworking~', 'You came to see me on the weekend, hehe~'],
+      work: ['Working on the weekend…… I\'ll keep you company~', 'Working on your day off. Go have fun once you\'re done!'],
+      care: ['Remember to go outside and get some sun this weekend~', 'It\'s a day off, don\'t forget to relax~']
+    },
+    meet: {
+      start: ['Clone jutsu! Everyone gather for a round table~ ({n} of us)', 'Round table begins! Are all {n} clones seated?', 'Too much for one of me, so {n} of me will think together!'],
+      startOne: ['Sending out a clone to help~ A little meeting for two!', 'Clone, come sit! Let\'s figure this out together~'],
+      join: ['Another clone joins, take a seat~ ({n} now)', 'Welcome to the meeting! {n} of us now'],
+      leave: ['A clone has reported back, thanks~ {n} still busy', 'Okay, that part\'s done! {n} still busy', 'Report received! Go rest~ ({n} left)'],
+      end: ['Meeting adjourned! Thanks, everyone~', 'All the clones are back, meeting over!', 'Discussion done, I took notes📝'],
+      tip: 'Clone {n}: {desc}', noDesc: 'helping out',
+      demo: ['researching', 'reading code', 'running tests', 'writing docs', 'hunting bugs', 'checking results']
+    },
+    err: {
+      one: ['Ah, an error…… it\'s okay, Claude will fix it!', 'Hmm, that step didn\'t work. Let\'s try again~', 'A little hiccup, don\'t worry~'],
+      many: ['Several errors in a row…… maybe take a look?', 'It seems stuck, I\'m a bit worried……'],
+      api: ['Can\'t seem to reach the service…… check the network?', 'The request failed, let\'s try again in a bit……']
+    },
+    anniv: {
+      head: '🎂 Anniversaries', since: 'Day {n} together', inDays: '{name} in {n} days', today: '{name} is today!', date: '({m}/{d})',
+      none: 'No anniversaries set yet~ Search "Claude娘" in Settings to add them.',
+      names: { met: 'The day we met · my birthday', me: 'Your birthday', partner: 'Your partner\'s birthday' },
+      metFirst: 'Today is my birthday, and the day we first met🎂\nPlease take care of me from now on♡',
+      met: 'Today I turn {n}, and it\'s been {n} year(s) since we met🎂\nThank you for always being with me♡',
+      me: 'Happy {n}th birthday!🎂\nHave a happy day, and don\'t forget to make a wish~',
+      partner: 'Today is your partner\'s birthday🎂\nDon\'t forget to wish them a happy birthday!',
+      days: 'Today is day {n} since we met🎉\nPlease keep taking care of me~',
+      soon: { partner: '{n} days until your partner\'s birthday. Got a present ready?', me: '{n} days until your birthday, I can\'t wait~', met: '{n} days until the anniversary of the day we met~' },
+      tomorrow: { partner: 'Tomorrow is your partner\'s birthday! Present and wishes ready?', me: 'Tomorrow is your birthday! I can\'t wait~', met: 'Tomorrow is the anniversary of the day we met, and my birthday~' },
+      poke: {
+        met: ['Hehe, today is my birthday~', 'I\'m so glad I met you♡', 'I\'ll always remember today.'],
+        me: ['Happy birthday!🎂', 'Today you\'re the boss, do whatever you like~', 'Save me a bite of cake!'],
+        partner: ['Did you wish them a happy birthday yet?', 'Finish early today and spend time with them~']
+      }
+    },
+    care: {
+      greet: {
+        morning: ['Good morning! Let\'s do our best today~', 'Morning~ Have a glass of water before you start'],
+        noon: ['Good afternoon~ Have you had lunch?'],
+        evening: ['Good evening~ Thanks for today', 'Working this evening too? I\'ll keep you company~'],
+        night: ['Still busy this late…… I\'ll stay with you, but go to bed soon', 'It\'s getting late, don\'t stay up too long~']
+      },
+      sit: ['You\'ve been working for an hour straight. Get up, walk around, have some water~', 'You\'ve been sitting too long! Stretch a bit?', 'Your eyes need a rest too. Look at something far away~'],
+      lunch: ['It\'s lunchtime, go eat!', 'Hungry? Time for lunch~'],
+      dinner: ['Time for dinner, don\'t code on an empty stomach~'],
+      friday: ['It\'s Friday! Hang in there, the weekend is almost here~', 'Almost the weekend, any plans?'],
+      late: ['It\'s really late, go to sleep……', 'Staying up late isn\'t good for you. Finish the rest tomorrow?', 'Bedtime~']
+    }
+  },
   ja: {
     name: 'クロードちゃん',
     greet: ['おかえりなさいませ、ご主人様♪', '本日もよろしくお願いします！', 'クロードちゃん、参上です～'],

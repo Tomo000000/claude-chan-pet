@@ -2,7 +2,7 @@
   "name": "claude-chan-pet",
   "displayName": "Claude娘 桌宠 / クロードちゃん",
   "description": "VS Code 里的 Claude 娘桌宠：会眨眼、会说话，并根据 Claude Code 的工作状态做出反应。中文 / 日本語。",
-  "version": "0.25.2",
+  "version": "0.26.0",
   "publisher": "tomo",
   "private": true,
   "license": "MIT",
@@ -165,15 +165,19 @@
         "claudeChan.language": {
           "type": "string",
           "enum": [
+            "auto",
             "zh",
-            "ja"
+            "ja",
+            "en"
           ],
           "enumDescriptions": [
+            "跟随 VS Code 界面语言 / VS Code の表示言語に合わせる / Follow VS Code's display language",
             "中文",
-            "日本語"
+            "日本語",
+            "English"
           ],
-          "default": "zh",
-          "description": "台词语言 / セリフの言語"
+          "default": "auto",
+          "description": "台词语言 / セリフの言語 / Dialogue language"
         },
         "claudeChan.reactToClaudeCode": {
           "type": "boolean",

@@ -844,6 +844,8 @@
         backDo: ['做完啦，我给哦鲸鲸送过去～'], backReview: ['复核完了，我送去给哦鲸鲸～'], home: ['送到啦～我回来了', '交给哦鲸鲸啦～'] },
       ja: { catchDo: ['クジラちゃんからお仕事をもらってきました～始めます！'], catchReview: ['クジラちゃんの成果物、チェックします～'],
         backDo: ['できました、クジラちゃんに届けてきます～'], backReview: ['チェック完了、クジラちゃんに届けてきます～'], home: ['届けてきました～ただいま'] },
+      en: { catchDo: ['Got a job from Whale-chan~ Starting now!'], catchReview: ['Got Whale-chan\'s work~ Reviewing it now!', 'Got it, let me check carefully~'],
+        backDo: ['Done, taking it to Whale-chan~'], backReview: ['Review done, taking it to Whale-chan~'], home: ['Delivered~ I\'m back', 'Handed it to Whale-chan~'] },
     };
     const poseOr = (n, alt) => (isAdultO(outfit) && !imgs[outfit + '/' + n] && !imgs['adult/' + n] ? alt : n);
     let relayTimers = [];
@@ -878,6 +880,10 @@
         take: ['クジラちゃん：了解です、がんばります～', 'クジラちゃん：受け取りました～'],
         back: ['クジラちゃん：できました、どうぞ～', 'クジラちゃん：これ、チェックお願いします～'],
         home: ['届いた、チェックします～', '受け取りました～'] },
+      en: { give: ['This batch is yours, Whale-chan~', 'Please take care of this!', 'Job incoming, catch~'],
+        take: ['Whale-chan: Got it~ heading back to work', 'Whale-chan: Received, on my way~'],
+        back: ['Whale-chan: Done, here you go Claude-chan~', 'Whale-chan: Here\'s the result, please review~'],
+        home: ['Got it, I\'ll review~', 'Received, let me take a careful look~'] },
     };
     let dshTimers = [], dshVisitor = null, dshSide = 'r';
     const laterD = (ms, fn) => dshTimers.push(setTimeout(fn, ms));
@@ -1029,7 +1035,8 @@
       const when = kind === '5h' ? hm : `${d.getMonth() + 1}/${d.getDate()} ${hm}`;
       const what = kind === '5h' ? (ja ? '5 時間の' : '5 小时') : (ja ? '今週の' : '这周的');
       wake(false); urgentAt = Date.now();
-      react('surprised', ja ? `ご主人様、${what}使用量がもう ${pct}% です！\n${when} にリセットされるまで、残りは dsh のクジラちゃんに頼んでくださいね。`
+      react('surprised', lang === 'en' ? `You've used ${pct}% of your ${kind === '5h' ? '5-hour' : 'weekly'} Claude limit!\nUntil it resets at ${when}, hand the rest to Whale-chan in dsh~`
+        : ja ? `ご主人様、${what}使用量がもう ${pct}% です！\n${when} にリセットされるまで、残りは dsh のクジラちゃんに頼んでくださいね。`
         : `主人，${what}额度已经用了 ${pct}% 啦！\n${when} 重置前，剩下的活去 dsh 找哦鲸鲸接着做吧～`, 3000, 'shake', 8000);
     }
 

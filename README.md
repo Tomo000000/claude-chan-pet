@@ -27,7 +27,7 @@ When Claude Code runs a long task, I switch to something else and miss the momen
 - Care reminders: break after an hour of continuous work, mealtimes, late-night "go to sleep"
 - Optional weather (umbrella in rain, snow by the window) via Open-Meteo — only the city name you enter is sent
 - Touch Bar version for MacBook Pros that have one
-- Chinese and Japanese dialogue
+- English, Chinese and Japanese dialogue (follows VS Code's display language by default)
 
 ## Install
 
@@ -35,7 +35,7 @@ When Claude Code runs a long task, I switch to something else and miss the momen
 2. `code --install-extension claude-chan-pet-*.vsix`
 3. **Reload the window twice** (Command Palette → *Developer: Reload Window*). The first reload writes the script, the second one loads it.
 
-Settings are under `claudeChan.*` (Settings → search "Claude娘"). Language: `claudeChan.language` = `zh` / `ja`.
+Settings are under `claudeChan.*` (Settings → search "Claude娘"). Language: `claudeChan.language` = `auto` (default, follows VS Code's display language) / `en` / `zh` / `ja`, or run the command "Claude娘: switch language".
 
 ### Please read before installing
 
@@ -72,6 +72,8 @@ MIT for the code. The character artwork in `media/` and `art/src/` is included f
 
 **VS Code 里的 Claude 娘桌宠，跟着 Claude Code 的工作状态做反应。** Claude 干活时她在平板上打字，等你批准时她会慌张地提醒你（点她直接跳到那个窗口），做完了给你端茶，很久没动静就打瞌睡。
 
+<img src="docs/demo-zh.gif" alt="Claude娘：干活、等确认、做完、打瞌睡" width="420">
+
 - 读本机 `~/.claude/projects` 的会话记录判断状态，只读、不联网
 - 上下文到 20 万 / 35 万 token 时提醒你收尾；推理强度 max 时变成大人版
 - 亲密度 5 级、戳她、喂红茶和曲奇、每日签到；女仆装、睡衣（深夜自动）、圣诞、春节、万圣节、感恩节、生日装
@@ -88,6 +90,8 @@ MIT for the code. The character artwork in `media/` and `art/src/` is included f
 
 **Claude Code の動きに合わせて反応する、VS Code のデスクトップマスコットです。** Claude が作業中はタブレットで入力、承認待ちになると慌てて知らせてくれて（クリックでそのウィンドウへ）、完了すると紅茶を出してくれます。
 
-インストール：[Releases](https://github.com/Tomo000000/claude-chan-pet/releases) から `.vsix` をダウンロードし、`code --install-extension claude-chan-pet-*.vsix` のあと**ウィンドウを2回リロード**してください。`claudeChan.language` を `ja` にするとセリフが日本語になります。
+<img src="docs/demo-ja.gif" alt="クロードちゃん：作業中・承認待ち・完了・居眠り" width="420">
+
+インストール：[Releases](https://github.com/Tomo000000/claude-chan-pet/releases) から `.vsix` をダウンロードし、`code --install-extension claude-chan-pet-*.vsix` のあと**ウィンドウを2回リロード**してください。VS Code の表示言語が日本語ならセリフも自動で日本語になります（`claudeChan.language` で `ja` / `en` / `zh` を指定することもできます）。
 
 VS Code の `workbench.html` に1行追加して表示するため、「インストールが壊れている可能性があります」と表示されます（アンインストールで元に戻ります）。macOS でのみ動作確認しています。Anthropic とは関係のないファンメイド作品です。

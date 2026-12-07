@@ -1,0 +1,13 @@
+art/**
+.backup/**
+.git/**
+*.vsix
+AGENTS.md
+.claude/**
+media/frames/**
+media/pet.js
+media/pet.css
+test/**
+dist/**
+scripts/**
+docs/**

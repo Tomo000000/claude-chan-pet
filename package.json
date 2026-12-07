@@ -1,0 +1,377 @@
+{
+  "name": "claude-chan-pet",
+  "displayName": "Claude娘 桌宠 / クロードちゃん",
+  "description": "VS Code 里的 Claude 娘桌宠：会眨眼、会说话，并根据 Claude Code 的工作状态做出反应。中文 / 日本語。",
+  "version": "0.25.2",
+  "publisher": "tomo",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "claudeChan.toggle",
+        "title": "Claude娘：显示/隐藏 / 表示切替"
+      },
+      {
+        "command": "claudeChan.gotoWaiting",
+        "title": "Claude娘：去等我确认的窗口 / 確認待ちのウィンドウへ",
+        "icon": {
+          "light": "media/tb/ui/wait.png",
+          "dark": "media/tb/ui/wait.png"
+        }
+      },
+      {
+        "command": "claudeChan.show",
+        "title": "Claude娘：召唤到窗口 / 呼び出す"
+      },
+      {
+        "command": "claudeChan.toggleLanguage",
+        "title": "Claude娘：切换语言 / 言語切替"
+      },
+      {
+        "command": "claudeChan.poke",
+        "title": "Claude娘：戳一下 / つつく"
+      },
+      {
+        "command": "claudeChan.feedTea",
+        "title": "Claude娘：喂红茶 / 紅茶をあげる",
+        "icon": {
+          "light": "media/tb/ui/tea.png",
+          "dark": "media/tb/ui/tea.png"
+        }
+      },
+      {
+        "command": "claudeChan.feedCookie",
+        "title": "Claude娘：喂曲奇 / クッキーをあげる",
+        "icon": {
+          "light": "media/tb/ui/cookie.png",
+          "dark": "media/tb/ui/cookie.png"
+        }
+      },
+      {
+        "command": "claudeChan.wear",
+        "title": "Claude娘：换衣服 / 着替え"
+      },
+      {
+        "command": "claudeChan.diary",
+        "title": "Claude娘：小日记 / 日記"
+      },
+      {
+        "command": "claudeChan.anniversary",
+        "title": "Claude娘：纪念日 / 記念日"
+      },
+      {
+        "command": "claudeChan.weekly",
+        "title": "Claude娘：周报 / 週報"
+      },
+      {
+        "command": "claudeChan.testNotify",
+        "title": "Claude娘：测试系统通知 / 通知テスト"
+      },
+      {
+        "command": "claudeChan.openMail",
+        "title": "Claude娘：打开 Outlook 看新邮件 / Outlook を開く",
+        "icon": {
+          "light": "media/tb/ui/outlook.png",
+          "dark": "media/tb/ui/outlook.png"
+        }
+      },
+      {
+        "command": "claudeChan.openWeChat",
+        "title": "Claude娘：打开微信 / WeChat を開く"
+      },
+      {
+        "command": "claudeChan.wechatDemo",
+        "title": "Claude娘：微信提醒预览 / WeChat 通知プレビュー"
+      },
+      {
+        "command": "claudeChan.mailDemo",
+        "title": "Claude娘：来信提醒预览 / メール通知プレビュー"
+      },
+      {
+        "command": "claudeChan.meetDemo",
+        "title": "Claude娘：圆桌会议预览 / 円卓会議プレビュー"
+      },
+      {
+        "command": "claudeChan.affection",
+        "title": "Claude娘：查看亲密度 / 親密度を見る",
+        "icon": {
+          "light": "media/tb/ui/heart.png",
+          "dark": "media/tb/ui/heart.png"
+        }
+      },
+      {
+        "command": "claudeChan.resetAffection",
+        "title": "Claude娘：亲密度清零 / 親密度リセット"
+      },
+      {
+        "command": "claudeChan.remove",
+        "title": "Claude娘：从 VS Code 界面移除 / 削除"
+      },
+      {
+        "command": "claudeChan.tbPetA",
+        "title": "Claude娘：Touch Bar 摸摸头 A / タッチバー",
+        "icon": {
+          "light": "media/tb/pet-a.png",
+          "dark": "media/tb/pet-a.png"
+        }
+      },
+      {
+        "command": "claudeChan.tbStatusA",
+        "title": "Claude娘：Touch Bar 状态 A / タッチバー状態",
+        "icon": {
+          "light": "media/tb/txt-a.png",
+          "dark": "media/tb/txt-a.png"
+        }
+      },
+      {
+        "command": "claudeChan.tbPetB",
+        "title": "Claude娘：Touch Bar 摸摸头 B / タッチバー",
+        "icon": {
+          "light": "media/tb/pet-b.png",
+          "dark": "media/tb/pet-b.png"
+        }
+      },
+      {
+        "command": "claudeChan.tbStatusB",
+        "title": "Claude娘：Touch Bar 状态 B / タッチバー状態",
+        "icon": {
+          "light": "media/tb/txt-b.png",
+          "dark": "media/tb/txt-b.png"
+        }
+      },
+      {
+        "command": "claudeChan.throwPillow",
+        "title": "Claude娘：扔枕头（穿睡衣时）/ 枕を投げる",
+        "icon": {
+          "light": "media/tb/ui/pillow.png",
+          "dark": "media/tb/ui/pillow.png"
+        }
+      }
+    ],
+    "configuration": {
+      "title": "Claude娘",
+      "properties": {
+        "claudeChan.language": {
+          "type": "string",
+          "enum": [
+            "zh",
+            "ja"
+          ],
+          "enumDescriptions": [
+            "中文",
+            "日本語"
+          ],
+          "default": "zh",
+          "description": "台词语言 / セリフの言語"
+        },
+        "claudeChan.reactToClaudeCode": {
+          "type": "boolean",
+          "default": true,
+          "description": "根据 Claude Code 的工作状态做出反应（只读取本机 ~/.claude/projects 下的会话记录，不联网）。"
+        },
+        "claudeChan.sleepAfterMinutes": {
+          "type": "number",
+          "default": 10,
+          "minimum": 1,
+          "description": "多少分钟没有动静后开始打瞌睡。"
+        },
+        "claudeChan.contextWarnTokens": {
+          "type": "number",
+          "default": 200000,
+          "minimum": 0,
+          "description": "对话的上下文用到这么多 token 时，她提醒你先 /wrap（0 = 不提醒）。"
+        },
+        "claudeChan.contextUrgentTokens": {
+          "type": "number",
+          "default": 350000,
+          "minimum": 0,
+          "description": "用到这么多 token 时再急着提醒一次（0 = 不提醒）。"
+        },
+        "claudeChan.waitingHintSeconds": {
+          "type": "number",
+          "default": 25,
+          "minimum": 5,
+          "description": "Claude 调用工具后超过这么多秒没有新进展，就提示你可能需要确认。"
+        },
+        "claudeChan.size": {
+          "type": "number",
+          "default": 145,
+          "minimum": 60,
+          "maximum": 400,
+          "description": "浮动小人的高度（像素，默认 145）/ 高さ(px)"
+        },
+        "claudeChan.mailReminder": {
+          "type": "boolean",
+          "default": false,
+          "description": "收件箱来新邮件时她举着信封说出发件人和标题，并弹 macOS 系统通知；右下角出现信封，点信封或点她就打开 Outlook。读的是 Mail.app 的邮件库（Outlook 账户要加进 Mail.app，VS Code 要有完全磁盘访问权限，Mail.app 要开着才会同步）；读不到时退回看 Outlook 的 Dock 角标，那样只知道封数。Outlook 或 Mail 在前台时不提醒。"
+        },
+        "claudeChan.fable": {
+          "type": "boolean",
+          "default": false,
+          "description": "Fable 计价：读 Claude Code 对话记录里 Fable 的 token 用量，按 API 价算美元。悬停她时卡片显示今天/本月花了多少，一次 Fable 对话跑完她会报一句。"
+        },
+        "claudeChan.fableSince": {
+          "type": "string",
+          "default": "2026-12-03",
+          "description": "从哪天起的 Fable 用量算真花钱（开始用 Console API key 的日期，YYYY-MM-DD）。更早的是订阅里用的，不算。"
+        },
+        "claudeChan.ledger": {
+          "type": "boolean",
+          "default": false,
+          "description": "账单：悬停她时卡片底下显示本月进账、出账；半圆按钮里的 ¥ 键打开详细账单（分类、最近明细）。数据来自 ~/tools/dsh-ledger（银行短信自动记账），没装就不显示。（需要作者另一个未公开的记账工具，一般用户保持关闭）"
+        },
+        "claudeChan.wechatReminder": {
+          "type": "boolean",
+          "default": false,
+          "description": "来微信时她说出是谁发的（和内容），右下角出现绿色气泡，点气泡或点她就打开微信。读的是 macOS 通知中心里微信弹过的通知（VS Code 要有完全磁盘访问权限），所以设了免打扰的聊天、服务通知和公众号不提醒；微信在前台时也不提醒。微信角标清零后气泡自己收起。"
+        },
+        "claudeChan.wechatPreview": {
+          "type": "boolean",
+          "default": true,
+          "description": "微信提醒时说出消息内容（关掉就只说是谁发的，适合旁边有人看屏幕时）。微信自己要开着「通知显示消息详情」才有内容。"
+        },
+        "claudeChan.systemNotify": {
+          "type": "boolean",
+          "default": true,
+          "description": "Claude 做完或等你确认、而 VS Code 不在前台时，弹 macOS 系统通知（一直等你确认的话，2 分钟和 5 分钟后各再提醒一次）。"
+        },
+        "claudeChan.firstMet": {
+          "type": "string",
+          "default": "",
+          "pattern": "^(\\d{4}-\\d{1,2}-\\d{1,2})?$",
+          "description": "和 Claude娘第一次见面的日子，也是她的生日（YYYY-MM-DD，留空则不庆祝）。"
+        },
+        "claudeChan.myBirthday": {
+          "type": "string",
+          "default": "",
+          "pattern": "^(\\d{4}-\\d{1,2}-\\d{1,2})?$",
+          "description": "你的生日（YYYY-MM-DD，留空则不庆祝）。"
+        },
+        "claudeChan.partnerBirthday": {
+          "type": "string",
+          "default": "",
+          "pattern": "^(\\d{4}-\\d{1,2}-\\d{1,2})?$",
+          "description": "重要的人的生日（YYYY-MM-DD）：提前 7、3、1 天和当天提醒你，留空则不提醒。"
+        },
+        "claudeChan.adultForm": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "always",
+            "never"
+          ],
+          "enumDescriptions": [
+            "Claude Code 的推理强度调到 max 时变成大人版",
+            "一直是大人版",
+            "不变身"
+          ],
+          "default": "auto",
+          "description": "大人版：推理强度 max 时 Claude娘变成大人的样子。"
+        },
+        "claudeChan.careReminders": {
+          "type": "boolean",
+          "default": true,
+          "description": "作息关怀：连续工作 1 小时提醒休息、饭点提醒、深夜催睡、周五下午的小台词。"
+        },
+        "claudeChan.weatherCity": {
+          "type": "string",
+          "default": "",
+          "description": "所在城市（如 上海）：她会跟着天气撑伞、看雪、提醒冷热。会把城市名发给免费天气服务 Open-Meteo，每 30 分钟查一次；留空则关闭。"
+        },
+        "claudeChan.touchBar": {
+          "type": "string",
+          "enum": [
+            "animated",
+            "static",
+            "off"
+          ],
+          "default": "animated",
+          "enumDescriptions": [
+            "她会动（干活/等确认交替、偶尔眨眼）",
+            "只在状态变化时换图",
+            "不用 Touch Bar"
+          ],
+          "description": "Touch Bar 上显示 Claude娘（只有带 Touch Bar 的 MacBook Pro 有用）/ タッチバー表示"
+        },
+        "claudeChan.trioFloat": {
+          "type": "boolean",
+          "default": false,
+          "description": "交给 ~/tools/trio-float 置顶悬浮窗显示（VS Code 里不再出现）；关掉回到窗口里。改后重载两次。（需要作者另一个未公开的置顶悬浮窗工具，一般用户保持关闭）"
+        }
+      }
+    },
+    "menus": {
+      "touchBar": [
+        {
+          "command": "claudeChan.tbPetA",
+          "group": "navigation@10",
+          "when": "claudeChan.tbSlot == 'a'"
+        },
+        {
+          "command": "claudeChan.tbPetB",
+          "group": "navigation@10",
+          "when": "claudeChan.tbSlot == 'b'"
+        },
+        {
+          "command": "claudeChan.tbStatusA",
+          "group": "navigation@11",
+          "when": "claudeChan.tbSlot == 'a'"
+        },
+        {
+          "command": "claudeChan.tbStatusB",
+          "group": "navigation@11",
+          "when": "claudeChan.tbSlot == 'b'"
+        },
+        {
+          "command": "claudeChan.gotoWaiting",
+          "group": "navigation@12",
+          "when": "claudeChan.tbWait"
+        },
+        {
+          "command": "claudeChan.feedTea",
+          "group": "navigation@13",
+          "when": "claudeChan.tbSlot == 'a' || claudeChan.tbSlot == 'b'"
+        },
+        {
+          "command": "claudeChan.feedCookie",
+          "group": "navigation@14",
+          "when": "claudeChan.tbSlot == 'a' || claudeChan.tbSlot == 'b'"
+        },
+        {
+          "command": "claudeChan.openMail",
+          "group": "navigation@16",
+          "when": "claudeChan.tbSlot == 'a' || claudeChan.tbSlot == 'b'"
+        },
+        {
+          "command": "claudeChan.throwPillow",
+          "group": "navigation@15",
+          "when": "claudeChan.tbPajama && (claudeChan.tbSlot == 'a' || claudeChan.tbSlot == 'b')"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:uninstall": "node ./uninstall.js",
+    "test": "node --test test/*.test.js",
+    "ship": "node scripts/ship.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Tomo000000/claude-chan-pet.git"
+  },
+  "homepage": "https://github.com/Tomo000000/claude-chan-pet#readme",
+  "bugs": {
+    "url": "https://github.com/Tomo000000/claude-chan-pet/issues"
+  }
+}

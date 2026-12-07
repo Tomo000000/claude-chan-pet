@@ -1,0 +1,9 @@
+*.vsix
+.backup/
+.DS_Store
+art/frames-raw/_*/
+art/gen-*.log
+art/frames-raw/**/_*/
+__pycache__/
+test/out/
+dist/
